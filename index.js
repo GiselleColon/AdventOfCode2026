@@ -1,0 +1,24 @@
+import readLine from 'readline';
+
+import {day1} from './day1/day1Functions.js';
+
+console.log("Advent of Code 2026");
+
+const rl = readLine.createInterface({
+	input: process.stdin,
+	output: process.stdout
+});
+
+rl.question("What day is it? ", (dayNumber) => {
+	console.log("dayNumber: " + dayNumber);
+
+	switch (dayNumber){
+		case '1':
+			day1();
+			break;
+		default:
+			console.log("Not a valid day");
+	}
+
+	rl.close();
+});
