@@ -8,13 +8,24 @@ export function day1(){
 
 	processLineByLine().then(temp => {
 		console.log("Finished processing input line by line.");
-		console.log("The top 3 ids are: " + findThreeMostCommonIDs(idList));
+
+		let mostID = [];
+		mostID = findThreeMostCommonIDs(idList);
+		console.log("The top 3 ids are: " + mostID);
+
+		let multiplyID = mostID[0] * mostID[1];
+		for(let i = 2; i < mostID.length; i++){
+			multiplyID = multiplyID * mostID[i];
+		}
+
+		console.log("Those multiplied together are: " + multiplyID);
 	});
 }
 
 //Read File Line by Line
 async function processLineByLine(){
-	const fileStream = fs.createReadStream('./day1/input_id_test.txt');
+	//const fileStream = fs.createReadStream('./day1/input_id_test.txt');
+	const fileStream = fs.createReadStream('./day1/input_id.txt');
 
 	const rl = readLine.createInterface({
 		input: fileStream,
@@ -22,8 +33,8 @@ async function processLineByLine(){
 	});
 
 	for await(const line of rl){
-		console.log("");
-		console.log("ID: " + line);
+		//console.log("");
+		//console.log("ID: " + line);
 		idList.push(line);
 	}
 }
