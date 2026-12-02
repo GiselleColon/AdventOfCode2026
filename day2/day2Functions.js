@@ -13,8 +13,8 @@ export function day2(){
 
 //Read File Line by Line
 async function processLineByLine(){
-	const fileStream = fs.createReadStream('./day2/input_roygbv_test.txt');
-	//const fileStream = fs.createReadStream('./day2/input_roygbv.txt');
+	//const fileStream = fs.createReadStream('./day2/input_roygbv_test.txt');
+	const fileStream = fs.createReadStream('./day2/input_roygbv.txt');
 
 	const rl = readLine.createInterface({
 		input: fileStream,
@@ -22,8 +22,8 @@ async function processLineByLine(){
 	});
 
 	for await(const line of rl){
-		console.log("");
-		console.log("line: " + line);
+		//console.log("");
+		//console.log("line: " + line);
 		traverseField(line);
 	}
 }
@@ -33,8 +33,8 @@ function traverseField(line) {
 	let position = 0;
 
 	for (const char of line){
-		console.log("");
-		console.log("char: " + char);
+		//console.log("");
+		//console.log("char: " + char);
 
 		for(let i = position + 1; i < path.length * 2; i++){
 			travelDistance++;
