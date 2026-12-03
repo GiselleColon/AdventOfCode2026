@@ -36,19 +36,18 @@ function traverseField(line) {
 		//console.log("");
 		//console.log("char: " + char);
 
+		//The letter is guaranteed to be given in one path length but due to the position you are at, it needs to traverse at most two path lengths
 		for(let i = position + 1; i < path.length * 2; i++){
 			travelDistance++;
-			//console.log("travelDistance: " + travelDistance);
 			position++;
 
-			//console.log("position: " + position + " path.length: " + path.length);
+			//If the position is at the end of the path, then reset it to the beginning
 			if(position == path.length){
 				position = 0;
 				i = 0;
 			}
 
-			//console.log("path[i]: " + path[i] + " char: " + char);
-			//console.log("");
+			//Check if char is at path
 			if(path[i] == char){
 				break;
 			}
@@ -56,5 +55,5 @@ function traverseField(line) {
 		}
 	}
 
-	console.log("FINAL travelDistance: " + travelDistance);
+	console.log("Travel distance is: " + travelDistance);
 }
